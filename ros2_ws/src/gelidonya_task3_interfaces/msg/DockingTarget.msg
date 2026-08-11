@@ -1,0 +1,11 @@
+std_msgs/Header header
+string task
+string position
+int32[] marker_ids
+geometry_msgs/Pose pose
+float32 normal_distance_m
+float32 along_dock_error_m
+float32 yaw_error_rad
+float32 confidence
+bool locked
+bool valid

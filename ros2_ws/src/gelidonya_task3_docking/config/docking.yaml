@@ -1,0 +1,123 @@
+/**:
+  ros__parameters:
+    actuation_enabled: false
+    task_mode: idle
+    mission.mapping_mode: nav_order
+    mission.expected_task3_nav_waypoints: 6
+    mission.passive_refresh_period_sec: 5.0
+    mission.max_snapshot_age_sec: 10.0
+    mission.pull_timeout_sec: 4.0
+    sequence.start_context_radius_m: 18.0 # TODO confirm from field behavior
+    sequence.trigger_radius_m: 12.0 # TODO confirm
+    sequence.finish_radius_m: 12.0 # TODO confirm
+    sequence.mission_event_max_age_sec: 3.0
+    sequence.gps_max_age_sec: 2.0
+    sequence.aruco_family_confirmation_frames: 3
+    confirmation_frames: 5
+    target_lost_soft_timeout: 0.5
+    target_lost_hard_timeout: 2.0
+    rgb_timeout: 1.0
+    depth_timeout: 1.0
+    mavros_connection_timeout: 1.0
+    control_loop_timeout: 0.3
+    depth_min_m: 0.25
+    depth_max_m: 12.0
+    depth_polygon_shrink: 0.72
+    depth_min_valid_ratio: 0.35
+    depth_mad_scale: 3.5
+    pnp_stereo_disagreement_m: 0.75
+    # Task 3.1 empty-berth perception development defaults. Competition tuning required.
+    berth_min_valid_depth_ratio: 0.45
+    berth_confirmation_frames: 10
+    berth_stale_timeout_sec: 1.0
+    berth_lock_timeout_sec: 1.5 # Task31 message freshness only; no repeated frame confirmation
+    berth_estimate_obs_timeout_sec: 0.75
+    berth_estimate_pair_max_skew_sec: 0.20
+    berth_geometry_confirmation_frames: 5
+    normal_align_yaw_kp: 0.8
+    normal_align_yaw_deadband_rad: 0.05
+    normal_align_preview_max_yaw_rate_radps: 0.20
+    normal_align_confirmation_frames: 5
+    normal_align_complete_tolerance_rad: 0.05
+    mode_confirmation_timeout_sec: 3.0
+    mode_request_retry_sec: 0.75
+    sensor_timeout_sec: 1.0
+    wall_clearance_timeout_sec: 0.75
+    wall_bow_extent_m: 0.525
+    wall_min_valid_ratio: 0.35
+    wall_min_inlier_ratio: 0.55
+    wall_max_residual_m: 0.12
+    wall_max_normal_z: 0.45
+    wall_min_forward_normal: 0.35
+    wall_max_jump_m: 0.75
+    wall_structure_band_scale: 1.5
+    wall_sample_stride: 4
+    camera_info_timeout_sec: 2.0
+    normal_center_confirmation_frames: 5
+    normal_center_lateral_tolerance_m: 0.15
+    normal_center_yaw_tolerance_rad: 0.08
+    normal_final_entry_clearance_m: 1.0
+    normal_final_bow_clearance_m: 0.40
+    normal_final_clearance_tolerance_m: 0.08
+    normal_docked_speed_tolerance_mps: 0.05
+    normal_docked_yaw_tolerance_rad: 0.08
+    normal_docked_lateral_tolerance_m: 0.15
+    normal_docked_confirmation_frames: 5
+    normal_exit_clearance_m: 1.50
+    normal_exit_min_time_sec: 1.0
+    parallel_estimate_confirmation_frames: 5
+    parallel_turn_policy: toward_gps12
+    parallel_staging_bow_clearance_m: 1.00
+    parallel_staging_tolerance_m: 0.12
+    parallel_target_normal_distance_m: 1.525 # 1.00 m bow clearance + 0.525 m bow extent
+    parallel_normal_tolerance_m: 0.20
+    parallel_along_tolerance_m: 0.30
+    parallel_heading_tolerance_rad: 0.08
+    parallel_heading_confirmation_frames: 5
+    parallel_docked_confirmation_frames: 5
+    parallel_exit_clearance_m: 1.50
+    berth_candidate_reset_behavior: restart # restart counts the changed frame as 1
+    berth_clear_lock_on_stale: true
+    berth_roi_near_marker_scale: 1.0
+    berth_roi_depth_spacing_scale: 0.90
+    berth_geometry_max_spacing_ratio: 2.5
+    berth_background_quantile: 0.80
+    berth_foreground_abs_delta_m: 0.45
+    berth_foreground_relative_delta: 0.12
+    berth_occupied_min_foreground_ratio: 0.10
+    berth_empty_max_foreground_ratio: 0.03
+    berth_empty_max_relative_mad: 0.08
+    berth_grid_size: 3
+    berth_min_valid_cells: 5
+    berth_min_foreground_cells: 2
+    berth_cell_foreground_ratio: 0.12
+    berth_min_cell_samples: 12
+    filter_alpha: 0.3
+    max_approach_speed_mps: 0.35
+    max_final_speed_mps: 0.15
+    max_reverse_speed_mps: 0.25
+    max_yaw_rate_radps: 0.35
+    max_surge_accel_mps2: 0.20
+    max_yaw_accel_radps2: 0.30
+    command_deadband: 0.01
+    normal_k_distance: 0.25
+    normal_k_lateral: 0.5
+    yaw_kp: 0.7
+    final_distance_m: 0.8
+    docked_distance_m: 0.30 # TODO field calibration
+    berth_center_tolerance_m: 0.15
+    parallel_standoff_m: 1.0 # official pre-turn bow-to-wall staging clearance
+    parallel_heading_tolerance_rad: 0.0872665
+    parallel_longitudinal_tolerance_m: 0.20
+    stationary_speed_mps: 0.05
+    task31_hold_sec: 10.0
+    task32_hold_sec: 5.0
+    safe_exit_distance_m: 2.0 # TODO field validation
+    vehicle_length_m: 1.05
+    vehicle_width_m: 0.89
+    desired_berth_clearance_m: 0.0 # TODO define; blocks actuation
+    camera_offset_xyz_m: [0.305, 0.0, 0.190] # diagnostic only; runtime geometry uses TF
+    final_clearance_roi_norm: [0.30, 0.45, 0.70, 0.85]
+    final_clearance_min_valid_ratio: 0.30
+    enable_dock_plane_fit: false
+    dock_plane_roi_norm: [0.15, 0.20, 0.85, 0.75]

@@ -1,0 +1,96 @@
+from datetime import datetime
+from pathlib import Path
+
+
+CORE_TOPICS = (
+    '/task3/state',
+    '/task3/sequence_state',
+    '/task3/selected_task',
+    '/task3/context_reason',
+    '/task3/fcu_state_received',
+    '/task3/fcu_state_age_sec',
+    '/task3/fcu_connected',
+    '/task3/gps_received',
+    '/task3/gps_age_sec',
+    '/task3/gps_fix_valid',
+    '/task3/current_waypoint_context',
+    '/task3/distance_to_task31_trigger',
+    '/task3/distance_to_task32_trigger',
+    '/task3/mission_mapping_valid',
+    '/task3/context_mismatch',
+    '/task3/target_locked',
+    '/task3/marker_observation',
+    '/task3/berth_left_occupancy',
+    '/task3/berth_right_occupancy',
+    '/task3/empty_berth_candidate',
+    '/task3/empty_berth_confirmation_count',
+    '/task3/empty_berth_locked',
+    '/task3/empty_berth_reason',
+    '/task3/selected_berth',
+    '/task3/berth_estimate_valid',
+    '/task3/berth_estimate_reason',
+    '/task3/berth_geometry_confirmation_count',
+    '/task3/berth_geometry_ready',
+    '/task3/align_normal_preview_valid',
+    '/task3/align_normal_preview_reason',
+    '/task3/normal_alignment_confirmation_count',
+    '/task3/normal_alignment_ready',
+    '/task3/normal_alignment_reason',
+    '/task3/target_pose',
+    '/task3/dock_distance',
+    '/task3/lateral_error',
+    '/task3/yaw_error',
+    '/task3/cmd_debug',
+    '/task3/mavros_cmd_debug',
+    '/task3/actuation_gate',
+    '/task3/actuation_gate_reason',
+    '/task3/requested_mode',
+    '/task3/mode_transition_state',
+    '/task3/mode_transition_purpose',
+    '/task3/mode_transition_age_sec',
+    '/task3/failsafe_latched',
+    '/task3/wall_clearance_valid',
+    '/task3/wall_clearance_reason',
+    '/task3/wall_distance_base_m',
+    '/task3/bow_wall_clearance_m',
+    '/task3/wall_clearance_age_sec',
+    '/task3/docked_confirmation_count',
+    '/task3/hold_elapsed_sec',
+    '/task3/exit_clearance_m',
+    '/task3/parallel_estimate_valid',
+    '/task3/parallel_estimate_reason',
+    '/task3/parallel_normal_distance',
+    '/task3/parallel_along_error',
+    '/task3/parallel_heading_error',
+    '/task3/parallel_target_heading',
+    '/task3/parallel_turn_direction',
+    '/task3/failsafe_reason',
+    '/task3/mission_source',
+    '/task3/mission_hash',
+    '/task3/mission_generation',
+    '/task3/mission_valid',
+    '/task3/mission_mapping_reason',
+    '/task3/mission_refresh_state',
+    '/task3/mission_snapshot_age',
+    '/task3/mission_pull_success',
+    '/mavros/state',
+    '/mavros/global_position/global',
+    '/mavros/global_position/compass_hdg',
+    '/mavros/mission/waypoints',
+    '/mavros/mission/reached',
+    '/mavros/local_position/velocity_body',
+    '/tf',
+    '/tf_static',
+)
+
+
+def unique_run_directory(root):
+    root = Path(root).expanduser()
+    stamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+    candidate = root / stamp
+    suffix = 1
+    while candidate.exists():
+        candidate = root / f'{stamp}_{suffix:02d}'
+        suffix += 1
+    (candidate / 'ros').mkdir(parents=True)
+    return candidate

@@ -1,0 +1,17 @@
+[Unit]
+Description=Gelidonya Njord Task3 Competition Stack
+After=network.target
+
+[Service]
+Type=simple
+User=gelidonya_2
+WorkingDirectory=/home/gelidonya_2/task2
+EnvironmentFile=-/etc/default/gelidonya-task3
+ExecStart=/home/gelidonya_2/task2/run_task3_competition.sh
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGINT
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

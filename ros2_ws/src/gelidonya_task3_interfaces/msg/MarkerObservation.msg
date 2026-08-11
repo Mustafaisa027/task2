@@ -1,0 +1,15 @@
+std_msgs/Header header
+int32 marker_id
+string task
+string position
+float32[8] corners
+float32[2] center_pixel
+float32 pixel_error_x_norm
+float64[3] pnp_rvec
+float64[3] pnp_tvec
+float32 reprojection_error_px
+geometry_msgs/Point stereo_point
+float32 stereo_depth_m
+float32 valid_depth_ratio
+bool stereo_valid
+bool pose_confidence_degraded

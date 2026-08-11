@@ -1,0 +1,17 @@
+/**:
+  ros__parameters:
+    rgb_topic: /zed/zed_node/rgb/color/rect/image
+    camera_info_topic: /zed/zed_node/rgb/color/rect/camera_info
+    depth_topic: /zed/zed_node/depth/depth_registered
+    depth_camera_info_topic: /zed/zed_node/depth/depth_registered/camera_info
+    mavros_state_topic: /mavros/state
+    mavros_setpoint_topic: /mavros/setpoint_raw/local
+    mavros_set_mode_service: /mavros/set_mode
+    mission_reached_topic: /mavros/mission/reached
+    mission_waypoints_topic: /mavros/mission/waypoints
+    global_position_topic: /mavros/global_position/global
+    compass_heading_topic: /mavros/global_position/compass_hdg
+    body_velocity_topic: /mavros/local_position/velocity_body
+    mission_set_current_service: /mavros/mission/set_current
+    mission_pull_service: /mavros/mission/pull
+    base_frame: base_link
