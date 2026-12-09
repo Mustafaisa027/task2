@@ -1,18 +1,43 @@
+# ROS 2 build artifacts
 build/
 install/
 log/
 logs/
-.pytest_cache/
+
+# Python
 __pycache__/
 *.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Data / recordings / models
 *.bag
 *.db3
 *.mcap
 *.mp4
 *.avi
 *.mov
-*.log
+*.pt
+*.engine
+*.onnx
 *.tar.gz
+*.zip
+
+# Logs & env
+*.log
 .env
-*.swp
-*~
+.vscode/
+.idea/
+
+# 0-byte files accidentally created by shell redirect typos
+/FCU
+/GPS7
+/GPS8
+/GPS9
+/GPS10
+/GPS11
+/GPS12
+/VALID
+/INVALID
+/ssh
